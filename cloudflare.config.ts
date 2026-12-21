@@ -14,7 +14,7 @@ export default defineConfig({
 		env: {
 			ASSETS: bindings.assets(),
 			IMAGES: bindings.images(),
-			RESEND_API_KEY: bindings.secret(),
+			EMAIL: bindings.sendEmail(),
 			OST_GITHUB_ID: bindings.secret(),
 			OST_GITHUB_SECRET: bindings.secret(),
 			OST_TOKEN_SECRET: bindings.secret(),

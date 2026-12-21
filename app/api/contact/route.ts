@@ -1,8 +1,5 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: NextRequest) {
 	try {
@@ -16,9 +13,10 @@ export async function POST(request: NextRequest) {
 			);
 		}
 
-		const { data, error } = await resend.emails.send({
-			from: 'Aldeia Pintada <contact@aldeiapintada.com>',
-			to: ['aldeiapintada@gmail.com'],
+		const { env } = await import('cloudflare:workers');
+		await env.EMAIL.send({
+			from: { name: 'Aldeia Pintada', email: 'contact@aldeiapintada.com' },
+			to: 'aldeiapintada@gmail.com',
 			subject: `Nova mensagem de contacto: ${nome}`,
 			html: `
 				<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -40,15 +38,7 @@ export async function POST(request: NextRequest) {
 			`,
 		});
 
-		if (error) {
-			console.error('Resend error:', error);
-			return NextResponse.json({ error: 'Erro ao enviar email' }, { status: 500 });
-		}
-
-		return NextResponse.json(
-			{ message: 'Email enviado com sucesso', data },
-			{ status: 200 },
-		);
+		return NextResponse.json({ message: 'Email enviado com sucesso' }, { status: 200 });
 	} catch (error) {
 		console.error('Server error:', error);
 		return NextResponse.json({ error: 'Erro interno do servidor' }, { status: 500 });
