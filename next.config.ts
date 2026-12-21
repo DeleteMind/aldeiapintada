@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+	agentRules: false,
+	experimental: { agentUpgrade: false },
 	outputFileTracingIncludes: {
 		'/arquivo': ['./outstatic/content/**/*'],
 		'/arquivo/[slug]': ['./outstatic/content/**/*'],
